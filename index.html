@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>LORIT BRAND</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>LORIT BRAND</h1>
+
+  <div class="cart-icon" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- السلة -->
+<div class="cart" id="cart">
+  <h2>سلة التسوق</h2>
+
+  <div class="cart-items" id="cart-items"></div>
+
+  <div class="total">
+    المجموع: <span id="total-price">0</span> $
+  </div>
+
+  <input type="text" id="name" placeholder="الاسم">
+  <input type="tel" id="phone" placeholder="رقم الهاتف">
+  <input type="text" id="address" placeholder="العنوان">
+
+  <button class="send-btn" onclick="sendOrder()">إرسال الطلب واتساب</button>
+</div>
+
+<section class="products">
+
+  <div class="product">
+    <img src="images/watch1.jpg">
+    <h3>ساعة فاخرة</h3>
+    <p class="price">120 $</p>
+    <button onclick="addToCart('ساعة فاخرة',120,'images/watch1.jpg')">
+      إضافة إلى السلة
+    </button>
+  </div>
+
+  <div class="product">
+    <img src="images/watch2.jpg">
+    <h3>ساعة كلاسيك</h3>
+    <p class="price">95 $</p>
+    <button onclick="addToCart('ساعة كلاسيك',95,'images/watch2.jpg')">
+      إضافة إلى السلة
+    </button>
+  </div>
+
+  <div class="product">
+    <img src="images/watch3.jpg">
+    <h3>ساعة جلد</h3>
+    <p class="price">80 $</p>
+    <button onclick="addToCart('ساعة جلد',80,'images/watch3.jpg')">
+      إضافة إلى السلة
+    </button>
+  </div>
+
+</section>
+
+<script>
+let cart = [];
+let total = 0;
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+function addToCart(name, price, img) {
+  cart.push({name, price, img});
+  total += price;
+  renderCart();
+}
+
+function removeItem(index) {
+  total -= cart[index].price;
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+
+  cart.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `
+      <img src="${item.img}">
+      <div class="cart-info">
+        <strong>${item.name}</strong>
+        <span>${item.price} $</span>
+      </div>
+      <button class="remove-btn" onclick="removeItem(${index})">✖</button>
+    `;
+    cartItems.appendChild(div);
+  });
+
+  document.getElementById("cart-count").innerText = cart.length;
+  document.getElementById("total-price").innerText = total;
+}
+
+function sendOrder() {
+  if(cart.length === 0){
+    alert("السلة فارغة");
+    return;
+  }
+
+  let items = cart.map(i => `- ${i.name} (${i.price}$)`).join("\n");
+
+  const msg = `
+طلب جديد - LORIT BRAND
+الاسم: ${name.value}
+الهاتف: ${phone.value}
+العنوان: ${address.value}
+
+الطلبات:
+${items}
+
+المجموع: ${total}$
+`;
+
+  window.open(
+    "https://wa.me/9647506653564?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
